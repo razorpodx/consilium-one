@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join as Expert · ConsiliumOne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ConsiliumOne Forms — shared styling. Brand book palette only. */
+:root{
+  --midnight:#0F1923;
+  --deep-navy:#1C2D3A;
+  --navy:#2A4A5E;
+  --deep-gold:#A07830;
+  --gold:#C9A84C;
+  --gold-light:#E8CC7A;
+  --gold-pale:#FAF3E0;
+  --white:#FFFFFF;
+  --off-white:#F9F5EC;
+  --ivory:#F4EEE3;
+  --parchment:#E8E4D9;
+  --warm-grey:#8B8A84;
+  --near-black:#0A0A0F;
+  --emerald:#2D7A5F;
+  --serif-display:'Playfair Display', 'Times New Roman', serif;
+  --serif-body:'Source Serif 4', Georgia, serif;
+  --sans:'Source Sans 3', system-ui, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif-body);background:var(--ivory);color:var(--midnight);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+.top-rule{background:var(--midnight);color:var(--parchment);padding:8px 0;font-family:var(--sans);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;}
+.top-rule-inner{max-width:1100px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;}
+.top-rule .gold{color:var(--gold)}
+
+.page-head{background:var(--ivory);border-bottom:1px solid var(--parchment);padding:32px 0;}
+.page-head-inner{max-width:1100px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-mark{width:44px;height:44px;flex-shrink:0}
+.logo-text{font-family:var(--serif-display);font-size:24px;font-weight:500;letter-spacing:-0.01em;color:var(--midnight);line-height:1;}
+.logo-text .one{color:var(--gold)}
+.logo-sub{font-family:var(--sans);font-size:9px;letter-spacing:0.25em;color:var(--warm-grey);text-transform:uppercase;margin-top:4px;border-top:1px solid var(--gold);padding-top:4px;}
+.back-link{font-family:var(--sans);font-size:13px;color:var(--navy);letter-spacing:0.04em;display:inline-flex;align-items:center;gap:8px;transition:color .2s;}
+.back-link:hover{color:var(--deep-gold)}
+
+.form-intro{max-width:760px;margin:0 auto;padding:80px 32px 40px;text-align:center;}
+.kicker{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--deep-gold);margin-bottom:24px;display:inline-flex;align-items:center;gap:14px;}
+.kicker::before,.kicker::after{content:'';width:28px;height:1px;background:var(--gold);}
+.form-title{font-family:var(--serif-display);font-size:clamp(34px,4.5vw,54px);font-weight:400;line-height:1.1;letter-spacing:-0.02em;color:var(--midnight);margin-bottom:20px;}
+.form-title em{font-style:italic;color:var(--deep-gold);font-weight:400}
+.form-lede{font-family:var(--serif-body);font-size:17px;line-height:1.65;color:var(--navy);font-weight:300;}
+
+.form-shell{max-width:760px;margin:0 auto;padding:0 32px 100px;}
+.form-card{background:var(--off-white);border:1px solid var(--parchment);padding:56px 56px 48px;position:relative;}
+.form-card::before{content:'';position:absolute;top:-1px;left:-1px;right:-1px;height:3px;background:var(--gold);}
+
+.form-section{padding:24px 0;border-bottom:1px dotted var(--parchment);}
+.form-section:first-of-type{padding-top:0}
+.form-section:last-of-type{border-bottom:none;padding-bottom:0}
+.form-section-title{font-family:var(--serif-display);font-style:italic;font-size:20px;font-weight:500;color:var(--deep-gold);margin-bottom:6px;letter-spacing:-0.01em;}
+.form-section-note{font-family:var(--sans);font-size:12px;letter-spacing:0.04em;color:var(--warm-grey);margin-bottom:24px;}
+
+.field{margin-bottom:24px}
+.field:last-child{margin-bottom:0}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;}
+.field-row:last-child{margin-bottom:0}
+
+label{display:block;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--midnight);margin-bottom:8px;}
+label .required{color:var(--deep-gold);margin-left:4px}
+label .helper{display:block;font-family:var(--serif-body);font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--warm-grey);margin-top:4px;font-style:italic;}
+
+input[type="text"],input[type="email"],input[type="tel"],input[type="url"],input[type="number"],input[type="date"],select,textarea{
+  width:100%;background:var(--ivory);border:1px solid var(--parchment);border-bottom:1.5px solid var(--navy);padding:14px 16px;
+  font-family:var(--serif-body);font-size:16px;color:var(--midnight);transition:border-color .2s, background .2s;border-radius:0;outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);border-bottom-color:var(--deep-gold);background:var(--white);}
+input::placeholder,textarea::placeholder{color:var(--warm-grey);font-style:italic;}
+textarea{resize:vertical;min-height:120px;line-height:1.55}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path d='M3 5l4 4 4-4' stroke='%23A07830' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px;cursor:pointer;}
+
+.choice-group{display:flex;flex-wrap:wrap;gap:10px}
+.choice{position:relative;cursor:pointer;}
+.choice input{position:absolute;opacity:0;width:0;height:0;pointer-events:none;}
+.choice span{display:inline-flex;align-items:center;font-family:var(--sans);font-size:13px;font-weight:500;color:var(--navy);background:var(--ivory);border:1px solid var(--parchment);padding:9px 14px;letter-spacing:0.02em;transition:all .2s;}
+.choice:hover span{border-color:var(--gold);color:var(--midnight)}
+.choice input:checked + span{background:var(--midnight);border-color:var(--midnight);color:var(--ivory);}
+.choice input:checked + span::before{content:'✓';margin-right:8px;color:var(--gold);font-weight:700;}
+.choice-stack{display:flex;flex-direction:column;gap:8px}
+.choice-stack .choice span{display:flex;align-items:center;padding:12px 16px;width:100%;font-size:14px;}
+
+.form-footer{margin-top:40px;padding-top:32px;border-top:1px solid var(--parchment);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;}
+.form-note{font-family:var(--serif-body);font-style:italic;font-size:14px;color:var(--warm-grey);max-width:340px;line-height:1.5;}
+.btn{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:14px 28px;border:1.5px solid var(--midnight);cursor:pointer;transition:all .2s;background:var(--midnight);color:var(--ivory);display:inline-flex;align-items:center;gap:10px;}
+.btn:hover{background:var(--deep-navy);border-color:var(--deep-navy)}
+.btn:active{transform:translateY(1px)}
+.btn-ghost{background:transparent;color:var(--midnight);}
+.btn-ghost:hover{background:var(--midnight);color:var(--ivory)}
+
+.form-alt{max-width:760px;margin:32px auto 0;padding:0 32px;text-align:center;}
+.form-alt p{font-family:var(--serif-body);font-size:15px;color:var(--navy);font-weight:400;}
+.form-alt a{color:var(--deep-gold);border-bottom:1px solid var(--gold);padding-bottom:2px;transition:color .2s;}
+.form-alt a:hover{color:var(--midnight)}
+
+.thank-you{background:var(--off-white);border:1px solid var(--parchment);padding:80px 56px;text-align:center;position:relative;display:none;}
+.thank-you.active{display:block}
+.thank-you::before{content:'';position:absolute;top:-1px;left:-1px;right:-1px;height:3px;background:var(--emerald);}
+.thank-you-mark{font-family:var(--serif-display);font-style:italic;font-size:48px;color:var(--emerald);margin-bottom:16px;}
+.thank-you h2{font-family:var(--serif-display);font-size:36px;font-weight:400;color:var(--midnight);margin-bottom:16px;letter-spacing:-0.01em;}
+.thank-you p{font-family:var(--serif-body);font-size:17px;color:var(--navy);line-height:1.6;max-width:520px;margin:0 auto;}
+
+footer{background:var(--near-black);color:var(--parchment);padding:40px 0;margin-top:80px;font-family:var(--sans);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;}
+footer .wrap{max-width:1100px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+footer a{color:var(--parchment);transition:color .2s}
+footer a:hover{color:var(--gold-light)}
+
+@media (max-width:680px){
+  .form-card{padding:36px 28px 32px}
+  .field-row{grid-template-columns:1fr;gap:0}
+  .form-intro{padding:48px 24px 24px}
+  .form-footer{flex-direction:column;align-items:stretch}
+  .form-footer .btn{justify-content:center}
+  .form-note{max-width:none}
+  .top-rule-inner{font-size:10px;flex-direction:column;gap:4px;text-align:center}
+  .page-head-inner{flex-direction:column;align-items:flex-start;gap:16px}
+}
+
+</style>
+</head>
+<body>
+
+<div class="top-rule">
+  <div class="top-rule-inner">
+    <span>ConsiliumOne · Senior Expert Advisory Network</span>
+    <span><span class="gold">●</span>&nbsp; New Delhi, India</span>
+  </div>
+</div>
+
+<header class="page-head">
+  <div class="page-head-inner">
+    <a href="index.html" class="logo">
+      <svg class="logo-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M 50 10 A 40 40 0 0 1 90 50" stroke="#2A4A5E" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 90 50 A 40 40 0 0 1 50 90" stroke="#2D7A5F" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 50 90 A 40 40 0 0 1 10 50" stroke="#C9A84C" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 10 50 A 40 40 0 0 1 50 10" stroke="#C9A84C" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="50" cy="10" r="5" fill="#2A4A5E"/>
+  <circle cx="90" cy="50" r="5" fill="#2D7A5F"/>
+  <circle cx="50" cy="90" r="5" fill="#C9A84C"/>
+  <circle cx="10" cy="50" r="5" fill="#C9A84C" opacity="0.7"/>
+  <text x="50" y="60" text-anchor="middle" font-family="Playfair Display, serif" font-size="38" font-weight="500" fill="#0F1923">C</text>
+</svg>
+      <div>
+        <div class="logo-text">Consilium<span class="one">One</span></div>
+        <div class="logo-sub">Senior Expert Advisory Network</div>
+      </div>
+    </a>
+    <a href="index.html" class="back-link">← Back to home</a>
+  </div>
+</header>
+
+<section class="form-intro">
+  <div class="kicker">For Experts · Quick form</div>
+  <h1 class="form-title">Tell us who you are.</h1>
+  <p class="form-lede">A short form to get a sense of you. Five minutes. If there's a fit, we'll come back to you for the longer version.</p>
+</section>
+
+<section class="form-shell">
+  <div class="thank-you">
+    <div class="thank-you-mark">✦</div>
+    <h2>Thank you.</h2>
+    <p>We've received your details. A founder will review and come back to you within 3 working days. If there's a fit, we'll set up a conversation.</p>
+  </div>
+
+  <form class="form-card" data-form-type="Expert · Quick" autocomplete="on">
+    
+    <div class="form-section">
+      <div class="form-section-title">Who you are</div>
+      <p class="form-section-note">The essentials, so we know who's reaching out.</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="full_name">Full name <span class="required">*</span></label>
+          <input type="text" id="full_name" name="full_name" required placeholder="e.g. Manish Gahlaut">
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="required">*</span></label>
+          <input type="email" id="email" name="email" required placeholder="you@company.com">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="phone">Phone (optional)</label>
+          <input type="tel" id="phone" name="phone" placeholder="+91 ..." autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="linkedin">LinkedIn profile</label>
+          <input type="url" id="linkedin" name="linkedin" placeholder="linkedin.com/in/...">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="city">Current location <span class="required">*</span></label>
+        <input type="text" id="city" name="city" required placeholder="City, Country">
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Your work</div>
+      <p class="form-section-note">Just enough for us to know your domain and seniority.</p>
+
+      <div class="field">
+        <label for="headline">One-line headline <span class="required">*</span>
+          <span class="helper">How you'd describe yourself in a sentence. e.g. "30 years in healthcare supply chain, ex-Tata 1mg, ex-Novartis."</span>
+        </label>
+        <input type="text" id="headline" name="headline" required maxlength="160">
+      </div>
+
+      <div class="field">
+        <label for="primary_domain">Primary domain <span class="required">*</span></label>
+        <select id="primary_domain" name="primary_domain" required>
+          <option value="">— Select —</option>
+          <option>Brand, Marketing &amp; Communications</option>
+          <option>Supply Chain &amp; Operations</option>
+          <option>Sales &amp; Distribution</option>
+          <option>Finance, Strategy &amp; M&amp;A</option>
+          <option>Technology, Engineering &amp; Product</option>
+          <option>Artificial Intelligence &amp; Data</option>
+          <option>HR, Talent &amp; Leadership Development</option>
+          <option>Legal, Compliance &amp; Governance</option>
+          <option>Real Estate &amp; Infrastructure</option>
+          <option>Media, Publishing &amp; Content</option>
+          <option>Health, Safety, Sustainability &amp; ESG</option>
+          <option>Manufacturing &amp; Industrial</option>
+          <option>Retail, Hospitality &amp; Consumer</option>
+          <option>Social Sector, CSR &amp; Public Policy</option>
+          <option>General Management / CXO</option>
+          <option>Other (specify below)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Years of senior leadership experience <span class="required">*</span></label>
+        <div class="choice-group">
+          <label class="choice"><input type="radio" name="years_experience" value="15-20" required><span>15–20 years</span></label>
+          <label class="choice"><input type="radio" name="years_experience" value="20-25"><span>20–25 years</span></label>
+          <label class="choice"><input type="radio" name="years_experience" value="25-30"><span>25–30 years</span></label>
+          <label class="choice"><input type="radio" name="years_experience" value="30+"><span>30+ years</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">How you'd like to engage</div>
+
+      <div class="field">
+        <label>What kind of engagements are you open to? <span class="helper">Select any that apply.</span></label>
+        <div class="choice-group">
+          <label class="choice"><input type="checkbox" name="engagement_types" value="advisory"><span>Advisory / board seats</span></label>
+          <label class="choice"><input type="checkbox" name="engagement_types" value="fractional"><span>Fractional CXO role</span></label>
+          <label class="choice"><input type="checkbox" name="engagement_types" value="project"><span>Project-based engagement</span></label>
+          <label class="choice"><input type="checkbox" name="engagement_types" value="diagnostic"><span>Short diagnostic / sprint</span></label>
+          <label class="choice"><input type="checkbox" name="engagement_types" value="mentor"><span>Mentor / coach</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="brief_note">A line on why ConsiliumOne (optional)
+          <span class="helper">If anything caught your eye, tell us.</span>
+        </label>
+        <textarea id="brief_note" name="brief_note" rows="3" placeholder="Optional — but always read."></textarea>
+      </div>
+    </div>
+
+    <div class="form-footer">
+      <p class="form-note">We'll review and come back within 3 working days. If there's a fit, we'll set up a call.</p>
+      <button type="submit" class="btn">Submit application →</button>
+    </div>
+
+  </form>
+
+  <div class="form-alt"><p>Want to share the full picture in one go? <a href="expert-detailed.html">Use our detailed application form →</a></p></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 ConsiliumOne Private Limited</div>
+    <div><a href="mailto:connect@consilium-one.com">connect@consilium-one.com</a></div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  const RECIPIENT = 'connect@consilium-one.com';
+  document.querySelectorAll('form[data-form-type]').forEach(form=>{
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const data = new FormData(form);
+      const type = form.dataset.formType;
+      const subject = `[${type}] ${data.get('full_name') || data.get('company_name') || 'Inquiry'}`;
+      let body = `New ${type} submission\n\n`;
+      for(const [k,v] of data.entries()){
+        if(!v) continue;
+        // Group multi-select values
+        const prev = data.getAll(k);
+        if(prev.length>1){
+          if(!body.includes(`${k}:`)) body += `${k}: ${prev.join(', ')}\n`;
+        } else {
+          body += `${k}: ${v}\n`;
+        }
+      }
+      const mailto = `mailto:${RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+      // Show thank-you state after a brief delay
+      setTimeout(()=>{
+        form.style.display='none';
+        const ty = document.querySelector('.thank-you');
+        if(ty) ty.classList.add('active');
+        window.scrollTo({top:0,behavior:'smooth'});
+      }, 500);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
