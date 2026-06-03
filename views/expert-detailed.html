@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Join as Expert · ConsiliumOne</title>
+<title>Detailed Expert Application · ConsiliumOne</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
@@ -164,62 +164,64 @@ footer a:hover{color:var(--gold-light)}
 </header>
 
 <section class="form-intro">
-  <div class="kicker">For Experts · Quick form</div>
-  <h1 class="form-title">Tell us who you are.</h1>
-  <p class="form-lede">A short form to get a sense of you. Five minutes. If there's a fit, we'll come back to you for the longer version.</p>
+  <div class="kicker">For Experts · Detailed form</div>
+  <h1 class="form-title">The full picture.</h1>
+  <p class="form-lede">Tell us about your work, your track record, and how you'd like to engage with the network. Allow 10–15 minutes; the more specific, the better the match.</p>
 </section>
 
 <section class="form-shell">
   <div class="thank-you">
     <div class="thank-you-mark">✦</div>
     <h2>Thank you.</h2>
-    <p>We've received your details. A founder will review and come back to you within 3 working days. If there's a fit, we'll set up a conversation.</p>
+    <p>Thank you for the detail. A founder will review your full application and come back personally within 5 working days.</p>
   </div>
 
-  <form class="form-card" data-form-type="Expert · Quick" autocomplete="on">
+  <form class="form-card" data-form-type="Expert · Detailed" autocomplete="on">
     
     <div class="form-section">
-      <div class="form-section-title">Who you are</div>
-      <p class="form-section-note">The essentials, so we know who's reaching out.</p>
+      <div class="form-section-title">Personal &amp; contact</div>
 
       <div class="field-row">
-        <div class="field">
-          <label for="full_name">Full name <span class="required">*</span></label>
-          <input type="text" id="full_name" name="full_name" required placeholder="e.g. Manish Gahlaut">
-        </div>
-        <div class="field">
-          <label for="email">Email <span class="required">*</span></label>
-          <input type="email" id="email" name="email" required placeholder="you@company.com">
-        </div>
+        <div class="field"><label for="full_name">Full name <span class="required">*</span></label><input type="text" id="full_name" name="full_name" required></div>
+        <div class="field"><label for="email">Email <span class="required">*</span></label><input type="email" id="email" name="email" required></div>
       </div>
 
       <div class="field-row">
-        <div class="field">
-          <label for="phone">Phone (optional)</label>
-          <input type="tel" id="phone" name="phone" placeholder="+91 ..." autocomplete="tel">
-        </div>
-        <div class="field">
-          <label for="linkedin">LinkedIn profile</label>
-          <input type="url" id="linkedin" name="linkedin" placeholder="linkedin.com/in/...">
-        </div>
+        <div class="field"><label for="phone">Phone (with country code) <span class="required">*</span></label><input type="tel" id="phone" name="phone" required placeholder="+91 ..."></div>
+        <div class="field"><label for="linkedin">LinkedIn URL <span class="required">*</span></label><input type="url" id="linkedin" name="linkedin" required placeholder="linkedin.com/in/..."></div>
       </div>
 
-      <div class="field">
-        <label for="city">Current location <span class="required">*</span></label>
-        <input type="text" id="city" name="city" required placeholder="City, Country">
+      <div class="field-row">
+        <div class="field"><label for="city">City &amp; country <span class="required">*</span></label><input type="text" id="city" name="city" required></div>
+        <div class="field"><label for="languages">Languages worked in</label><input type="text" id="languages" name="languages" placeholder="English, Hindi, ..."></div>
       </div>
     </div>
 
     <div class="form-section">
-      <div class="form-section-title">Your work</div>
-      <p class="form-section-note">Just enough for us to know your domain and seniority.</p>
+      <div class="form-section-title">Professional headline</div>
+
+      <div class="field">
+        <label for="current_role">Current role &amp; affiliation</label>
+        <input type="text" id="current_role" name="current_role" placeholder="e.g. Independent consultant · ex-VP Supply Chain, Tata 1mg">
+      </div>
 
       <div class="field">
         <label for="headline">One-line headline <span class="required">*</span>
-          <span class="helper">How you'd describe yourself in a sentence. e.g. "30 years in healthcare supply chain, ex-Tata 1mg, ex-Novartis."</span>
+          <span class="helper">Reads on the advisor card directly. Be specific — names of companies and years carry weight.</span>
         </label>
         <input type="text" id="headline" name="headline" required maxlength="160">
       </div>
+
+      <div class="field">
+        <label for="bio">Short bio (3–4 sentences) <span class="required">*</span>
+          <span class="helper">Written in third person. Same length and tone as the bios on consilium-one.com.</span>
+        </label>
+        <textarea id="bio" name="bio" required rows="5" minlength="200" maxlength="800"></textarea>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Domain &amp; sectors</div>
 
       <div class="field">
         <label for="primary_domain">Primary domain <span class="required">*</span></label>
@@ -240,51 +242,152 @@ footer a:hover{color:var(--gold-light)}
           <option>Retail, Hospitality &amp; Consumer</option>
           <option>Social Sector, CSR &amp; Public Policy</option>
           <option>General Management / CXO</option>
-          <option>Other (specify below)</option>
         </select>
       </div>
 
       <div class="field">
-        <label>Years of senior leadership experience <span class="required">*</span></label>
+        <label>Sectors / industries you've worked in <span class="helper">Select all that apply.</span></label>
         <div class="choice-group">
-          <label class="choice"><input type="radio" name="years_experience" value="15-20" required><span>15–20 years</span></label>
-          <label class="choice"><input type="radio" name="years_experience" value="20-25"><span>20–25 years</span></label>
-          <label class="choice"><input type="radio" name="years_experience" value="25-30"><span>25–30 years</span></label>
-          <label class="choice"><input type="radio" name="years_experience" value="30+"><span>30+ years</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="Pharma"><span>Pharma</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="Healthcare"><span>Healthcare &amp; Hospitals</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="FMCG"><span>FMCG</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="Retail"><span>Retail</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="Real Estate"><span>Real Estate</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="Automotive"><span>Automotive</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="BFSI"><span>BFSI &amp; Fintech</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="Technology"><span>Technology &amp; SaaS</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="Consumer Electronics"><span>Consumer Electronics</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="Media"><span>Media &amp; Publishing</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="Manufacturing"><span>Manufacturing</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="Energy"><span>Energy &amp; Utilities</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="Logistics"><span>Logistics &amp; Supply Chain</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="Telecom"><span>Telecom</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="Hospitality"><span>Hospitality &amp; Travel</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="Edtech"><span>Education &amp; Edtech</span></label>
+          <label class="choice"><input type="checkbox" name="sectors" value="Social"><span>Social Sector &amp; NGO</span></label>
         </div>
+      </div>
+
+      <div class="field">
+        <label for="key_expertise">Key areas of expertise <span class="required">*</span>
+          <span class="helper">Comma-separated. 4–8 short tags. e.g. "P&amp;L management, pre-IPO scaling, FMCG distribution, brand turnaround"</span>
+        </label>
+        <input type="text" id="key_expertise" name="key_expertise" required>
       </div>
     </div>
 
     <div class="form-section">
-      <div class="form-section-title">How you'd like to engage</div>
+      <div class="form-section-title">Track record</div>
 
       <div class="field">
-        <label>What kind of engagements are you open to? <span class="helper">Select any that apply.</span></label>
-        <div class="choice-group">
-          <label class="choice"><input type="checkbox" name="engagement_types" value="advisory"><span>Advisory / board seats</span></label>
-          <label class="choice"><input type="checkbox" name="engagement_types" value="fractional"><span>Fractional CXO role</span></label>
-          <label class="choice"><input type="checkbox" name="engagement_types" value="project"><span>Project-based engagement</span></label>
-          <label class="choice"><input type="checkbox" name="engagement_types" value="diagnostic"><span>Short diagnostic / sprint</span></label>
-          <label class="choice"><input type="checkbox" name="engagement_types" value="mentor"><span>Mentor / coach</span></label>
+        <label for="career_highlights">Career highlights <span class="required">*</span>
+          <span class="helper">3–6 lines. Roles, companies, scale you've led. Specific numbers welcome.</span>
+        </label>
+        <textarea id="career_highlights" name="career_highlights" required rows="7"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="notable_engagements">Two or three engagements you're most proud of
+          <span class="helper">Optional. Brief — the problem, what you did, the outcome.</span>
+        </label>
+        <textarea id="notable_engagements" name="notable_engagements" rows="5"></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="years_experience">Years of senior leadership <span class="required">*</span></label>
+          <select id="years_experience" name="years_experience" required>
+            <option value="">— Select —</option>
+            <option>15–20 years</option>
+            <option>20–25 years</option>
+            <option>25–30 years</option>
+            <option>30+ years</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="largest_pnl">Largest P&amp;L managed</label>
+          <input type="text" id="largest_pnl" name="largest_pnl" placeholder="e.g. ₹2,600 Cr">
         </div>
       </div>
 
       <div class="field">
-        <label for="brief_note">A line on why ConsiliumOne (optional)
-          <span class="helper">If anything caught your eye, tell us.</span>
+        <label for="education">Education &amp; credentials</label>
+        <input type="text" id="education" name="education" placeholder="MBA, IIM Ahmedabad · BE Mechanical, IIT...">
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">How you want to engage</div>
+
+      <div class="field">
+        <label>Engagement types you're open to <span class="required">*</span></label>
+        <div class="choice-group">
+          <label class="choice"><input type="checkbox" name="engagement_types" value="advisory"><span>Advisory / board seats</span></label>
+          <label class="choice"><input type="checkbox" name="engagement_types" value="fractional"><span>Fractional CXO</span></label>
+          <label class="choice"><input type="checkbox" name="engagement_types" value="project"><span>Project-based (4 weeks – 6 months)</span></label>
+          <label class="choice"><input type="checkbox" name="engagement_types" value="diagnostic"><span>Short diagnostic / sprint (≤4 weeks)</span></label>
+          <label class="choice"><input type="checkbox" name="engagement_types" value="mentor"><span>Mentoring / coaching</span></label>
+          <label class="choice"><input type="checkbox" name="engagement_types" value="speaking"><span>Speaking / workshops</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Availability</label>
+        <div class="choice-stack">
+          <label class="choice"><input type="radio" name="availability" value="1-2_days"><span>1–2 days a week</span></label>
+          <label class="choice"><input type="radio" name="availability" value="3-4_days"><span>3–4 days a week</span></label>
+          <label class="choice"><input type="radio" name="availability" value="project_only"><span>Project-only · variable</span></label>
+          <label class="choice"><input type="radio" name="availability" value="selective"><span>Highly selective · only the right problem</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Geographic focus</label>
+        <div class="choice-group">
+          <label class="choice"><input type="checkbox" name="geography" value="India"><span>India</span></label>
+          <label class="choice"><input type="checkbox" name="geography" value="South Asia"><span>South Asia</span></label>
+          <label class="choice"><input type="checkbox" name="geography" value="SE Asia"><span>Southeast Asia</span></label>
+          <label class="choice"><input type="checkbox" name="geography" value="Middle East"><span>Middle East</span></label>
+          <label class="choice"><input type="checkbox" name="geography" value="Europe"><span>Europe</span></label>
+          <label class="choice"><input type="checkbox" name="geography" value="North America"><span>North America</span></label>
+          <label class="choice"><input type="checkbox" name="geography" value="Global"><span>Global / no preference</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="day_rate">Indicative day rate / fee range (optional)
+          <span class="helper">In INR or USD. Helps us shortlist engagements that fit. We can discuss specifics later.</span>
         </label>
-        <textarea id="brief_note" name="brief_note" rows="3" placeholder="Optional — but always read."></textarea>
+        <input type="text" id="day_rate" name="day_rate" placeholder="e.g. ₹75k–1L / day, or USD 1,200–1,800 / day">
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Anything else</div>
+
+      <div class="field">
+        <label for="references">Two references (optional)
+          <span class="helper">Names, roles, and how we can reach them. Helps us close out quickly.</span>
+        </label>
+        <textarea id="references" name="references" rows="4"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="closing_note">Closing note
+          <span class="helper">Anything we should know that the form didn't ask.</span>
+        </label>
+        <textarea id="closing_note" name="closing_note" rows="4"></textarea>
       </div>
     </div>
 
     <div class="form-footer">
-      <p class="form-note">We'll review and come back within 3 working days. If there's a fit, we'll set up a call.</p>
-      <button type="submit" class="btn">Submit application →</button>
+      <p class="form-note">We review every application carefully. If there's a fit, you'll hear from a founder within 5 working days.</p>
+      <button type="submit" class="btn">Submit detailed application →</button>
     </div>
 
   </form>
 
-  <div class="form-alt"><p>Want to share the full picture in one go? <a href="expert-detailed.html">Use our detailed application form →</a></p></div>
+  <div class="form-alt"><p>Short on time? <a href="expert-quick.html">Try the quick form first →</a></p></div>
 </section>
 
 <footer>
@@ -297,33 +400,36 @@ footer a:hover{color:var(--gold-light)}
 
 <script>
 (function(){
-  const RECIPIENT = 'connect@consilium-one.com';
   document.querySelectorAll('form[data-form-type]').forEach(form=>{
-    form.addEventListener('submit', e=>{
+    form.addEventListener('submit', async function(e){
       e.preventDefault();
+      const btn = form.querySelector('[type="submit"]');
+      btn.disabled = true;
       const data = new FormData(form);
-      const type = form.dataset.formType;
-      const subject = `[${type}] ${data.get('full_name') || data.get('company_name') || 'Inquiry'}`;
-      let body = `New ${type} submission\n\n`;
-      for(const [k,v] of data.entries()){
-        if(!v) continue;
-        // Group multi-select values
-        const prev = data.getAll(k);
-        if(prev.length>1){
-          if(!body.includes(`${k}:`)) body += `${k}: ${prev.join(', ')}\n`;
-        } else {
-          body += `${k}: ${v}\n`;
-        }
+      const payload = { form_type: form.dataset.formType };
+      const seen = new Set();
+      for(const k of data.keys()){
+        if(seen.has(k)) continue;
+        seen.add(k);
+        const all = data.getAll(k).filter(Boolean);
+        if(!all.length) continue;
+        payload[k] = all.length > 1 ? all : all[0];
       }
-      const mailto = `mailto:${RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailto;
-      // Show thank-you state after a brief delay
-      setTimeout(()=>{
-        form.style.display='none';
+      try {
+        const res = await fetch('/api/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if(!res.ok) throw new Error('Server error');
+        form.style.display = 'none';
         const ty = document.querySelector('.thank-you');
         if(ty) ty.classList.add('active');
-        window.scrollTo({top:0,behavior:'smooth'});
-      }, 500);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch(err) {
+        btn.disabled = false;
+        alert('Something went wrong — please try again.');
+      }
     });
   });
 })();

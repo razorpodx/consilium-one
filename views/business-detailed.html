@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Submit a Problem · ConsiliumOne</title>
+<title>Detailed Engagement Brief · ConsiliumOne</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
@@ -164,36 +164,31 @@ footer a:hover{color:var(--gold-light)}
 </header>
 
 <section class="form-intro">
-  <div class="kicker">For Companies · Quick form</div>
-  <h1 class="form-title">What are you wrestling with?</h1>
-  <p class="form-lede">Tell us the basics. We'll come back within 24 hours. The first call is always free.</p>
+  <div class="kicker">For Companies · Detailed brief</div>
+  <h1 class="form-title">Tell us the whole story.</h1>
+  <p class="form-lede">If you've got a clearer picture of the problem and what you need, this longer form helps us shortlist faster. Allow 10–15 minutes.</p>
 </section>
 
 <section class="form-shell">
   <div class="thank-you">
     <div class="thank-you-mark">✦</div>
     <h2>Thank you.</h2>
-    <p>We've got it. A founder will reach out within 24 hours. The first call is on us and usually lasts about 30 minutes.</p>
+    <p>We've got the full brief. A founder will read it personally and come back within 48 hours. Confidential, free first conversation.</p>
   </div>
 
-  <form class="form-card" data-form-type="Company · Quick" autocomplete="on">
+  <form class="form-card" data-form-type="Company · Detailed" autocomplete="on">
     
     <div class="form-section">
       <div class="form-section-title">Your company</div>
 
       <div class="field-row">
-        <div class="field"><label for="company_name">Company name <span class="required">*</span></label><input type="text" id="company_name" name="company_name" required></div>
+        <div class="field"><label for="company_name">Registered company name <span class="required">*</span></label><input type="text" id="company_name" name="company_name" required></div>
         <div class="field"><label for="website">Website</label><input type="url" id="website" name="website" placeholder="https://..."></div>
       </div>
 
       <div class="field-row">
-        <div class="field"><label for="full_name">Your name <span class="required">*</span></label><input type="text" id="full_name" name="full_name" required></div>
-        <div class="field"><label for="role">Your role <span class="required">*</span></label><input type="text" id="role" name="role" required placeholder="Founder / CEO / Head of ..."></div>
-      </div>
-
-      <div class="field-row">
-        <div class="field"><label for="email">Email <span class="required">*</span></label><input type="email" id="email" name="email" required></div>
-        <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" placeholder="+91 ..."></div>
+        <div class="field"><label for="hq_location">HQ location <span class="required">*</span></label><input type="text" id="hq_location" name="hq_location" required placeholder="City, Country"></div>
+        <div class="field"><label for="markets">Markets you operate in</label><input type="text" id="markets" name="markets" placeholder="India, Southeast Asia, ..."></div>
       </div>
 
       <div class="field-row">
@@ -211,7 +206,21 @@ footer a:hover{color:var(--gold-light)}
           </select>
         </div>
         <div class="field">
-          <label for="sector">Sector <span class="required">*</span></label>
+          <label for="team_size">Team size <span class="required">*</span></label>
+          <select id="team_size" name="team_size" required>
+            <option value="">— Select —</option>
+            <option>1–10</option>
+            <option>11–50</option>
+            <option>51–200</option>
+            <option>201–1000</option>
+            <option>1000+</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="sector">Sector / industry <span class="required">*</span></label>
           <select id="sector" name="sector" required>
             <option value="">— Select —</option>
             <option>Pharma &amp; Healthcare</option>
@@ -231,54 +240,169 @@ footer a:hover{color:var(--gold-light)}
             <option>Other</option>
           </select>
         </div>
+        <div class="field">
+          <label for="revenue_range">Annual revenue range (optional)
+            <span class="helper">Helps us pick the right operators. Not shared externally.</span>
+          </label>
+          <select id="revenue_range" name="revenue_range">
+            <option value="">— Optional —</option>
+            <option>Pre-revenue</option>
+            <option>Under ₹1 Cr</option>
+            <option>₹1–10 Cr</option>
+            <option>₹10–50 Cr</option>
+            <option>₹50–250 Cr</option>
+            <option>₹250–1,000 Cr</option>
+            <option>Above ₹1,000 Cr</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Who you are</div>
+
+      <div class="field-row">
+        <div class="field"><label for="full_name">Your name <span class="required">*</span></label><input type="text" id="full_name" name="full_name" required></div>
+        <div class="field"><label for="role">Your role <span class="required">*</span></label><input type="text" id="role" name="role" required></div>
+      </div>
+
+      <div class="field-row">
+        <div class="field"><label for="email">Work email <span class="required">*</span></label><input type="email" id="email" name="email" required></div>
+        <div class="field"><label for="phone">Phone (with country code) <span class="required">*</span></label><input type="tel" id="phone" name="phone" required></div>
+      </div>
+
+      <div class="field">
+        <label for="linkedin">Your LinkedIn (optional)</label>
+        <input type="url" id="linkedin" name="linkedin" placeholder="linkedin.com/in/...">
       </div>
     </div>
 
     <div class="form-section">
       <div class="form-section-title">The challenge</div>
-      <p class="form-section-note">A clear sentence or two is better than a long paragraph. We'll dig in on the call.</p>
+      <p class="form-section-note">Be specific. We're not going to use this in a deck — we use it to figure out who to put in front of you.</p>
 
       <div class="field">
-        <label for="challenge_summary">What are you trying to figure out? <span class="required">*</span>
-          <span class="helper">In your own words. The kind of thing you'd say to a friend over coffee.</span>
+        <label for="challenge_summary">Describe the problem in your own words <span class="required">*</span>
+          <span class="helper">3–6 sentences. The real version, not the polished one.</span>
         </label>
-        <textarea id="challenge_summary" name="challenge_summary" required rows="5" placeholder="e.g. We've launched in 3 cities but our second-city retention is 40% below the first. We can't figure out if it's the product, the GTM, or the team."></textarea>
+        <textarea id="challenge_summary" name="challenge_summary" required rows="6" minlength="100"></textarea>
       </div>
 
       <div class="field">
-        <label>What kind of expert do you need? <span class="helper">Select any.</span></label>
+        <label for="tried_already">What have you already tried?
+          <span class="helper">Optional but useful. Helps us avoid suggesting things you've ruled out.</span>
+        </label>
+        <textarea id="tried_already" name="tried_already" rows="4"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="success_definition">What would success look like? <span class="required">*</span>
+          <span class="helper">One or two outcomes that would tell you the engagement worked.</span>
+        </label>
+        <textarea id="success_definition" name="success_definition" required rows="4"></textarea>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">What kind of help</div>
+
+      <div class="field">
+        <label>Areas where you need an expert <span class="required">*</span></label>
         <div class="choice-group">
           <label class="choice"><input type="checkbox" name="expert_type" value="Brand & Marketing"><span>Brand &amp; Marketing</span></label>
           <label class="choice"><input type="checkbox" name="expert_type" value="Supply Chain & Ops"><span>Supply Chain &amp; Ops</span></label>
           <label class="choice"><input type="checkbox" name="expert_type" value="Sales & GTM"><span>Sales &amp; GTM</span></label>
           <label class="choice"><input type="checkbox" name="expert_type" value="Finance & Strategy"><span>Finance &amp; Strategy</span></label>
-          <label class="choice"><input type="checkbox" name="expert_type" value="Technology & AI"><span>Technology &amp; AI</span></label>
+          <label class="choice"><input type="checkbox" name="expert_type" value="Product & Technology"><span>Product &amp; Technology</span></label>
+          <label class="choice"><input type="checkbox" name="expert_type" value="AI & Data"><span>AI &amp; Data</span></label>
           <label class="choice"><input type="checkbox" name="expert_type" value="HR & Leadership"><span>HR &amp; Leadership</span></label>
+          <label class="choice"><input type="checkbox" name="expert_type" value="Legal & Compliance"><span>Legal &amp; Compliance</span></label>
           <label class="choice"><input type="checkbox" name="expert_type" value="Real Estate"><span>Real Estate</span></label>
           <label class="choice"><input type="checkbox" name="expert_type" value="ESG & Sustainability"><span>ESG &amp; Sustainability</span></label>
+          <label class="choice"><input type="checkbox" name="expert_type" value="M&A"><span>M&amp;A / Capital Raise</span></label>
           <label class="choice"><input type="checkbox" name="expert_type" value="General CXO"><span>General CXO / Not sure</span></label>
         </div>
       </div>
 
       <div class="field">
-        <label>Urgency <span class="required">*</span></label>
+        <label>Preferred engagement format <span class="required">*</span></label>
         <div class="choice-stack">
-          <label class="choice"><input type="radio" name="urgency" value="urgent" required><span>Urgent — we need to act within 2 weeks</span></label>
-          <label class="choice"><input type="radio" name="urgency" value="this_quarter"><span>This quarter — solving it in next 1–3 months</span></label>
-          <label class="choice"><input type="radio" name="urgency" value="planning"><span>Planning ahead — solving it in next 3–6 months</span></label>
-          <label class="choice"><input type="radio" name="urgency" value="exploring"><span>Just exploring — no fixed timeline</span></label>
+          <label class="choice"><input type="radio" name="engagement_format" value="diagnostic" required><span>Short diagnostic — 2 to 4 weeks</span></label>
+          <label class="choice"><input type="radio" name="engagement_format" value="project"><span>Project — 1 to 6 months, hands-on</span></label>
+          <label class="choice"><input type="radio" name="engagement_format" value="fractional"><span>Fractional CXO — ongoing, part-time</span></label>
+          <label class="choice"><input type="radio" name="engagement_format" value="advisory"><span>Advisory — board / standing seat</span></label>
+          <label class="choice"><input type="radio" name="engagement_format" value="not_sure"><span>Not sure — help us figure out the right shape</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Expert seniority you're looking for</label>
+        <div class="choice-group">
+          <label class="choice"><input type="checkbox" name="seniority" value="CXO / Founder-level"><span>CXO / Founder-level</span></label>
+          <label class="choice"><input type="checkbox" name="seniority" value="SVP / VP-level"><span>SVP / VP-level</span></label>
+          <label class="choice"><input type="checkbox" name="seniority" value="Functional Head"><span>Functional Head</span></label>
+          <label class="choice"><input type="checkbox" name="seniority" value="No preference"><span>No preference — best person for the problem</span></label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="timeline">Engagement timeline <span class="required">*</span></label>
+          <select id="timeline" name="timeline" required>
+            <option value="">— Select —</option>
+            <option>Start within 2 weeks</option>
+            <option>Start within 1 month</option>
+            <option>Start within 1–3 months</option>
+            <option>Start within 3–6 months</option>
+            <option>Exploring · no fixed start</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="budget_range">Indicative budget range (optional)
+            <span class="helper">Helps us match. Not shared with experts.</span>
+          </label>
+          <select id="budget_range" name="budget_range">
+            <option value="">— Optional —</option>
+            <option>Under ₹5 L</option>
+            <option>₹5–15 L</option>
+            <option>₹15–50 L</option>
+            <option>₹50 L–1.5 Cr</option>
+            <option>Above ₹1.5 Cr</option>
+            <option>Open to discussion</option>
+          </select>
         </div>
       </div>
     </div>
 
+    <div class="form-section">
+      <div class="form-section-title">A few last things</div>
+
+      <div class="field">
+        <label for="urgency_note">How did you hear about us?</label>
+        <input type="text" id="urgency_note" name="referral_source" placeholder="A founder we know, a search, LinkedIn, ...">
+      </div>
+
+      <div class="field">
+        <label for="confidentiality">Confidentiality &amp; NDA needs
+          <span class="helper">If the problem is sensitive, tell us. We'll handle it discreetly.</span>
+        </label>
+        <textarea id="confidentiality" name="confidentiality" rows="3"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="closing_note">Anything else we should know</label>
+        <textarea id="closing_note" name="closing_note" rows="4"></textarea>
+      </div>
+    </div>
+
     <div class="form-footer">
-      <p class="form-note">A founder will reach out within 24 hours. The first call is always free and lasts about 30 minutes.</p>
-      <button type="submit" class="btn">Submit problem →</button>
+      <p class="form-note">A founder will read this personally and come back within 48 hours. The first conversation is free, confidential, and usually lasts about 45 minutes.</p>
+      <button type="submit" class="btn">Submit detailed brief →</button>
     </div>
 
   </form>
 
-  <div class="form-alt"><p>Got a more complex brief? <a href="business-detailed.html">Use our detailed problem form →</a></p></div>
+  <div class="form-alt"><p>Prefer to start light? <a href="business-quick.html">Use the quick form instead →</a></p></div>
 </section>
 
 <footer>
@@ -291,33 +415,36 @@ footer a:hover{color:var(--gold-light)}
 
 <script>
 (function(){
-  const RECIPIENT = 'connect@consilium-one.com';
   document.querySelectorAll('form[data-form-type]').forEach(form=>{
-    form.addEventListener('submit', e=>{
+    form.addEventListener('submit', async function(e){
       e.preventDefault();
+      const btn = form.querySelector('[type="submit"]');
+      btn.disabled = true;
       const data = new FormData(form);
-      const type = form.dataset.formType;
-      const subject = `[${type}] ${data.get('full_name') || data.get('company_name') || 'Inquiry'}`;
-      let body = `New ${type} submission\n\n`;
-      for(const [k,v] of data.entries()){
-        if(!v) continue;
-        // Group multi-select values
-        const prev = data.getAll(k);
-        if(prev.length>1){
-          if(!body.includes(`${k}:`)) body += `${k}: ${prev.join(', ')}\n`;
-        } else {
-          body += `${k}: ${v}\n`;
-        }
+      const payload = { form_type: form.dataset.formType };
+      const seen = new Set();
+      for(const k of data.keys()){
+        if(seen.has(k)) continue;
+        seen.add(k);
+        const all = data.getAll(k).filter(Boolean);
+        if(!all.length) continue;
+        payload[k] = all.length > 1 ? all : all[0];
       }
-      const mailto = `mailto:${RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailto;
-      // Show thank-you state after a brief delay
-      setTimeout(()=>{
-        form.style.display='none';
+      try {
+        const res = await fetch('/api/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if(!res.ok) throw new Error('Server error');
+        form.style.display = 'none';
         const ty = document.querySelector('.thank-you');
         if(ty) ty.classList.add('active');
-        window.scrollTo({top:0,behavior:'smooth'});
-      }, 500);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch(err) {
+        btn.disabled = false;
+        alert('Something went wrong — please try again.');
+      }
     });
   });
 })();

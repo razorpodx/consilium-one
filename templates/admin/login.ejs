@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login · ConsiliumOne</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --midnight: #0F1923; --navy: #2A4A5E; --deep-navy: #1C2D3A;
+      --gold: #C9A84C; --deep-gold: #A07830;
+      --ivory: #F4EEE3; --off-white: #F9F5EC; --parchment: #E8E4D9;
+      --warm-grey: #8B8A84;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Source Sans 3', system-ui, sans-serif;
+    }
+    html { height: 100%; }
+    body {
+      font-family: var(--sans);
+      background: var(--midnight);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      background: var(--off-white);
+      width: 100%;
+      max-width: 380px;
+      padding: 48px 40px;
+      position: relative;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+    }
+    .logo {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--midnight);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .logo span { color: var(--deep-gold); }
+    .sub {
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--warm-grey);
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--midnight);
+      margin-bottom: 7px;
+    }
+    input {
+      width: 100%;
+      background: var(--ivory);
+      border: 1px solid var(--parchment);
+      border-bottom: 1.5px solid var(--navy);
+      padding: 12px 14px;
+      font-family: var(--sans);
+      font-size: 15px;
+      color: var(--midnight);
+      outline: none;
+      margin-bottom: 20px;
+    }
+    input:focus {
+      border-color: var(--gold);
+      border-bottom-color: var(--deep-gold);
+      background: #fff;
+    }
+    .btn {
+      width: 100%;
+      background: var(--midnight);
+      color: var(--ivory);
+      border: none;
+      padding: 13px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .btn:hover { background: var(--deep-navy); }
+    .error {
+      background: #fdf0ee;
+      border: 1px solid #e8c4be;
+      color: #C0392B;
+      font-size: 13px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">Consilium<span>One</span></div>
+    <div class="sub">Admin Portal</div>
+
+    <% if (error) { %>
+    <div class="error">Invalid username or password.</div>
+    <% } %>
+
+    <form method="POST" action="/admin/login">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required autofocus autocomplete="username">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required autocomplete="current-password">
+      <button class="btn" type="submit">Sign in →</button>
+    </form>
+  </div>
+</body>
+</html>
