@@ -1,34 +1,18 @@
 require('dotenv').config();
 const express = require('express');
-const mysql = require('mysql2/promise');
 const session = require('express-session');
-const crypto = require('crypto');
 const path = require('path');
+const pool = require('./db');
+const { ensureSubmissionsTable, ensureUsersTable } = require('./schema');
+const { verifyPassword } = require('./auth');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const views = path.join(__dirname, 'views');
 
-// ─── MySQL pool ───────────────────────────────────────────────────────────────
-const pool = mysql.createPool({
-  host:     process.env.MYSQL_HOST     || 'localhost',
-  port:     process.env.MYSQL_PORT     || 3306,
-  user:     process.env.MYSQL_USER,
-  password: process.env.MYSQL_PASSWORD,
-  database: process.env.MYSQL_DATABASE,
-  waitForConnections: true,
-  connectionLimit: 10,
-});
-
 async function initDB() {
-  await pool.execute(`
-    CREATE TABLE IF NOT EXISTS submissions (
-      id         INT AUTO_INCREMENT PRIMARY KEY,
-      form_type  VARCHAR(100),
-      data       JSON NOT NULL,
-      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    )
-  `);
+  await ensureSubmissionsTable(pool);
+  await ensureUsersTable(pool);
 }
 
 // ─── View engine ──────────────────────────────────────────────────────────────
@@ -87,28 +71,31 @@ function requireAuth(req, res, next) {
   res.redirect('/admin/login');
 }
 
-function safeEqual(a, b) {
-  const ba = Buffer.from(String(a));
-  const bb = Buffer.from(String(b));
-  if (ba.length !== bb.length) { crypto.timingSafeEqual(ba, ba); return false; }
-  return crypto.timingSafeEqual(ba, bb);
-}
-
 // ─── Admin routes ─────────────────────────────────────────────────────────────
 app.get('/admin/login', (req, res) => {
   if (req.session.authenticated) return res.redirect('/admin');
   res.render('admin/login', { error: !!req.query.error });
 });
 
-app.post('/admin/login', (req, res) => {
-  const { username, password } = req.body;
-  const okUser = safeEqual(username, process.env.ADMIN_USERNAME || '');
-  const okPass = safeEqual(password, process.env.ADMIN_PASSWORD || '');
-  if (okUser && okPass) {
-    req.session.authenticated = true;
-    return res.redirect('/admin');
+app.post('/admin/login', async (req, res) => {
+  try {
+    const { username, password } = req.body;
+    const [rows] = await pool.execute(
+      'SELECT * FROM users WHERE email = ? LIMIT 1',
+      [username]
+    );
+    const user = rows[0];
+    if (user && verifyPassword(password, user.password)) {
+      req.session.authenticated = true;
+      req.session.userId = user.id;
+      req.session.userEmail = user.email;
+      return res.redirect('/admin');
+    }
+    res.redirect('/admin/login?error=1');
+  } catch (err) {
+    console.error('Login error:', err.message);
+    res.redirect('/admin/login?error=1');
   }
-  res.redirect('/admin/login?error=1');
 });
 
 app.get('/admin/logout', (req, res) => {
@@ -130,13 +117,13 @@ app.get('/admin', requireAuth, async (req, res) => {
       whereParams
     );
 
-    const [rows] = await pool.execute(
+    const [rows] = await pool.query(
       `SELECT * FROM submissions ${whereSql} ORDER BY created_at DESC LIMIT ? OFFSET ?`,
       [...whereParams, limit, offset]
     );
 
     const submissions = rows.map(row => ({
-      ...JSON.parse(row.data),
+      ...(typeof row.data === 'string' ? JSON.parse(row.data) : row.data),
       createdAt: row.created_at,
       id: row.id,
     }));
@@ -176,7 +163,7 @@ app.get('/admin/download', requireAuth, async (req, res) => {
     );
 
     const submissions = rows.map(row => ({
-      ...JSON.parse(row.data),
+      ...(typeof row.data === 'string' ? JSON.parse(row.data) : row.data),
       created_at: row.created_at,
       id: row.id,
     }));
@@ -193,8 +180,7 @@ app.get('/admin/download', requireAuth, async (req, res) => {
 // ─── CSV helper ───────────────────────────────────────────────────────────────
 function toCSV(docs) {
   if (!docs.length) return 'No submissions';
-  const skip = new Set(['_id', '__v']);
-  const keys = [...new Set(docs.flatMap(d => Object.keys(d).filter(k => !skip.has(k))))];
+  const keys = [...new Set(docs.flatMap(d => Object.keys(d)))];
   const esc = v => {
     if (v == null) return '';
     const s = Array.isArray(v) ? v.join('; ') : String(v);
