@@ -2,6 +2,11 @@ const { Resend } = require('resend');
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+const LEAD_EMAILS = (process.env.LEAD_RECEIVING_EMAIL || '')
+  .split(',')
+  .map(e => e.trim())
+  .filter(Boolean);
+
 function row(label, value) {
   if (!value) return '';
   const display = Array.isArray(value) ? value.join(', ') : value;
@@ -57,7 +62,7 @@ async function sendBusinessLeadEmail(data) {
 
   await resend.emails.send({
     from: 'ConsiliumOne <leads@consilium-one.com>',
-    to: process.env.LEAD_RECEIVING_EMAIL,
+    to: LEAD_EMAILS,
     subject: `New Business Lead — ${data.company_name || 'Unknown Company'}`,
     html,
   });
@@ -83,7 +88,7 @@ async function sendExpertLeadEmail(data) {
 
   await resend.emails.send({
     from: 'ConsiliumOne <leads@consilium-one.com>',
-    to: process.env.LEAD_RECEIVING_EMAIL,
+    to: LEAD_EMAILS,
     subject: `New Expert Application — ${data.full_name || 'Unknown Applicant'}`,
     html,
   });
