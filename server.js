@@ -5,6 +5,7 @@ const path = require('path');
 const pool = require('./db');
 const { ensureSubmissionsTable, ensureUsersTable } = require('./schema');
 const { verifyPassword } = require('./auth');
+const { sendBusinessLeadEmail, sendExpertLeadEmail } = require('./mailer');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -35,6 +36,7 @@ app.locals.badgeStyle = t => {
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(views));
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(session({
   secret: process.env.SESSION_SECRET || 'consilium-dev-secret',
   resave: false,
@@ -43,17 +45,36 @@ app.use(session({
 }));
 
 // ─── Public routes ────────────────────────────────────────────────────────────
-app.get('/', (req, res) => res.sendFile(path.join(views, 'consiliumone-website.html')));
-app.get('/index.html', (req, res) => res.sendFile(path.join(views, 'consiliumone-website.html')));
+app.get('/', (req, res) => res.sendFile(path.join(views, 'index.html')));
+app.get('/index.html', (req, res) => res.sendFile(path.join(views, 'index.html')));
 app.get('/business/detailed', (req, res) => res.sendFile(path.join(views, 'business-detailed.html')));
 app.get('/business/quick',    (req, res) => res.sendFile(path.join(views, 'business-quick.html')));
 app.get('/expert/detailed',   (req, res) => res.sendFile(path.join(views, 'expert-detailed.html')));
 app.get('/expert/quick',      (req, res) => res.sendFile(path.join(views, 'expert-quick.html')));
+app.get('/business-quick.html',    (req, res) => res.sendFile(path.join(views, 'business-quick.html')));
+app.get('/business-detailed.html', (req, res) => res.sendFile(path.join(views, 'business-detailed.html')));
+app.get('/expert-quick.html',      (req, res) => res.sendFile(path.join(views, 'expert-quick.html')));
+app.get('/expert-detailed.html',   (req, res) => res.sendFile(path.join(views, 'expert-detailed.html')));
+app.get('/manish-gahlaut.html',    (req, res) => res.sendFile(path.join(views, 'manish-gahlaut.html')));
+app.get('/vishal-ahluwalia.html',  (req, res) => res.sendFile(path.join(views, 'vishal-ahluwalia.html')));
 
 // ─── Form API ─────────────────────────────────────────────────────────────────
 app.post('/api/submit', async (req, res) => {
   try {
     const { form_type } = req.body;
+
+    // Send lead notification email before saving to DB
+    try {
+      if (form_type && form_type.startsWith('Company')) {
+        await sendBusinessLeadEmail(req.body);
+      } else if (form_type && form_type.startsWith('Expert')) {
+        await sendExpertLeadEmail(req.body);
+      }
+    } catch (mailErr) {
+      console.error('Email send failed:', mailErr.message);
+      // Do not block DB save if email fails
+    }
+
     await pool.execute(
       'INSERT INTO submissions (form_type, data) VALUES (?, ?)',
       [form_type || null, JSON.stringify(req.body)]
